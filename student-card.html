@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Card with Prompt</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #fff;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      overflow: hidden;
+      text-align: center;
+      padding-bottom: 20px;
+    }
+    .card img {
+      width: 50%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .card h2 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .card p {
+      margin: 5px 0;
+      color: #555;
+    }
+    .btn {
+      background: #0066cc;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      margin: 15px 0;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #004999;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img id="photo" src="studend.webp" alt="Student Photo" width="200px">
+    <h2 id="name">Student Name</h2>
+    <p id="id">ID</p>
+    <p id="class">Class</p>
+    <button class="btn" onclick="updateCard()">Enter Info</button>
+  </div>
+
+  <script>
+    function updateCard() {
+      let name = prompt("Enter Student Name:");
+      let id = prompt("Enter Student ID:");
+      let className = prompt("Enter Class:");
+
+      if(name) document.getElementById("name").innerText = name;
+      if(id) document.getElementById("id").innerText = "ID " + id;
+      if(className) document.getElementById("class").innerText = "Class" + className;
+    
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Roll Dice App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .dice-box {
+      text-align: center;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    #dice {
+      font-size: 5em;
+      margin: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 5px;
+      background: #4caf50;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #388e3c;
+    }
+  </style>
+</head>
+<body>
+  <div class="dice-box">
+    <h1>Roll Dice App</h1>
+    <div id="dice">🎲</div>
+    <button onclick="rollDice()">Roll Dice</button>
+  </div>
+
+  <script>
+    function rollDice() {
+      const diceFaces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+      const randomIndex = Math.floor(Math.random() * 6);
+      document.getElementById("dice").innerText = diceFaces[randomIndex];
+    }
+  </script>
+</html>

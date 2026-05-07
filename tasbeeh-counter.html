@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tasbeeh Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f8ff;
+    }
+    #counter {
+      font-size: 3em;
+      margin: 20px;
+    }
+    #zikr {
+      font-size: 2em;
+      color: #2e8b57;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      margin-top: 20px;
+      cursor: pointer;
+      background: #2e8b57;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+    button:hover {
+      background: #3cb371;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tasbeeh Counter</h1>
+  <div id="counter">0</div>
+  <div id="zikr">Allahu Akbar</div>
+  <button onclick="increment()">Count</button>
+
+  <audio id="audioAkbar" src="allahuakbar.mp3"></audio>
+  <audio id="audioHamd" src="alhamdulillah.mp3"></audio>
+  <audio id="audioSubhan" src="subhanallah.mp3"></audio>
+
+  <script>
+    let count = 0;
+
+    function increment() {
+      count++;
+      if (count > 99) count = 0; // reset after 99
+      document.getElementById("counter").innerText = count;
+
+      let zikrText = "";
+      let audio = null;
+
+      if (count >= 0 && count <= 34) {
+        zikrText = "Allahu Akbar";
+        audio = document.getElementById("audioAkbar");
+      } else if (count >= 35 && count <= 66) {
+        zikrText = "Alhamdulillah";
+        audio = document.getElementById("audioHamd");
+      } else if (count >= 67 && count <= 99) {
+        zikrText = "Subhanallah";
+        audio = document.getElementById("audioSubhan");
+      }
+
+      document.getElementById("zikr").innerText = zikrText;
+      if (audio) {
+        audio.currentTime = 0;
+        audio.play();
+      }
+    }
+  </script>
+</html>

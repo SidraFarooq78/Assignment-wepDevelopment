@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Changer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      text-align: center;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 5px;
+      background: #4caf50;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #388e3c;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Image Changer App</h1>
+    <img id="photo" src="https://via.placeholder.com/300x200.png?text=Image+1" alt="Image">
+    <br>
+    <button onclick="changeImage()">Change Image</button>
+  </div>
+
+  <script>
+    let images = [
+      "https://via.placeholder.com/300x200.png?text=Image+1",
+      "https://via.placeholder.com/300x200.png?text=Image+2",
+      "https://via.placeholder.com/300x200.png?text=Image+3",
+      "https://via.placeholder.com/300x200.png?text=Image+4"
+    ];
+
+    let index = 0;
+
+    function changeImage() {
+      index = (index + 1) % images.length;
+      document.getElementById("photo").src = images[index];
+    }
+  </script>
+</html>
